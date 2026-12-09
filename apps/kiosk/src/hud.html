@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Session HUD</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: Segoe UI, Arial, sans-serif;
+      user-select: none;
+    }
+    .hud {
+      height: 100%;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 10px 8px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 209, 102, 0.22);
+      background: rgba(16, 9, 11, 0.88);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      color: #f7f7fb;
+      backdrop-filter: blur(8px);
+    }
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .item { min-width: 0; }
+    .label {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+    }
+    .value {
+      margin-top: 2px;
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .price { color: #ffd166; }
+    button {
+      flex: 0 0 auto;
+      height: 40px;
+      padding: 0 14px;
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      border-radius: 11px;
+      background: linear-gradient(100deg, #a60924, #e2072c 55%, #ff174d);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div class="stats">
+      <div class="item">
+        <div class="label">Elapsed</div>
+        <div class="value" id="elapsed">00:00:00</div>
+      </div>
+      <div class="item">
+        <div class="label">Left</div>
+        <div class="value" id="remaining">--</div>
+      </div>
+      <div class="item">
+        <div class="label">Cost</div>
+        <div class="value price" id="cost">0.00 DA</div>
+      </div>
+    </div>
+    <button id="endBtn" type="button">End session</button>
+  </div>
+  <script>
+    const endBtn = document.getElementById("endBtn");
+    window.setHud = function (data) {
+      const elapsed = document.getElementById("elapsed");
+      const remaining = document.getElementById("remaining");
+      const cost = document.getElementById("cost");
+      if (elapsed) elapsed.textContent = data.elapsed || "00:00:00";
+      if (remaining) remaining.textContent = data.remaining || "--";
+      if (cost) cost.textContent = data.cost || "0.00 DA";
+      if (endBtn) endBtn.disabled = false;
+    };
+    endBtn.addEventListener("click", async () => {
+      if (!window.kioskApi || !window.kioskApi.end) return;
+      if (!confirm("End this session now?")) return;
+      endBtn.disabled = true;
+      endBtn.textContent = "Ending...";
+      try {
+        await window.kioskApi.end();
+      } catch (err) {
+        alert(String(err && err.message ? err.message : err));
+        endBtn.disabled = false;
+        endBtn.textContent = "End session";
+      }
+    });
+  </script>
+</body>
+</html>

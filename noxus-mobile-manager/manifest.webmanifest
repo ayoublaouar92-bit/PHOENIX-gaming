@@ -1,0 +1,6 @@
+{
+  "name": "Noxus Manager",
+  "short_name": "Noxus",
+  "display": "standalone",
+  "start_url": "./"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@noxus/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/main/index.ts",
+  "scripts": {
+    "dev": "electron ."
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "electron": "^43.1.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "koffi": "^3.3.7",
+    "sql.js": "^1.14.1"
+  }
+}

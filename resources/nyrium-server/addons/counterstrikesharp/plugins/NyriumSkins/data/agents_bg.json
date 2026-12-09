@@ -1,0 +1,392 @@
+[
+  {
+    "team": 2,
+    "image": "",
+    "model": "null",
+    "agent_name": "Agent | Default"
+  },
+  {
+    "team": 3,
+    "image": "",
+    "model": "null",
+    "agent_name": "Agent | Default"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_diver_varianta_png.vtex",
+    "model": "ctm_diver/ctm_diver_varianta",
+    "agent_name": "Командир Давида „Очиларката“ Фернандез | Леководолаз ТЮЛЕН"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_diver_variantb_png.vtex",
+    "model": "ctm_diver/ctm_diver_variantb",
+    "agent_name": "Командир Франк „Мокри чорапи“ Баруд | Леководолаз ТЮЛЕН"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_diver_variantc_png.vtex",
+    "model": "ctm_diver/ctm_diver_variantc",
+    "agent_name": "Лейтенант Рекс Крайки | Леководолаз ТЮЛЕН"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_fbi_variantb_png.vtex",
+    "model": "ctm_fbi/ctm_fbi_variantb",
+    "agent_name": "Специален агент Ава | ФБР"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_fbi_variantf_png.vtex",
+    "model": "ctm_fbi/ctm_fbi_variantf",
+    "agent_name": "Оператор | ФБР СОТ"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_fbi_variantg_png.vtex",
+    "model": "ctm_fbi/ctm_fbi_variantg",
+    "agent_name": "Маркъс Делроу | ФБР ЕСЗ"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_fbi_varianth_png.vtex",
+    "model": "ctm_fbi/ctm_fbi_varianth",
+    "agent_name": "Майкъл Сайфърс | ФБР снайперист"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_gendarmerie_varianta_png.vtex",
+    "model": "ctm_gendarmerie/ctm_gendarmerie_varianta",
+    "agent_name": "Младши лейтенант медик | Национална жандармерия"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_gendarmerie_variantb_png.vtex",
+    "model": "ctm_gendarmerie/ctm_gendarmerie_variantb",
+    "agent_name": "Капитан на екипа за химични опасности | Национална жандармерия"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_gendarmerie_variantc_png.vtex",
+    "model": "ctm_gendarmerie/ctm_gendarmerie_variantc",
+    "agent_name": "Ескадронна ръководителка Рушард | Национална жандармерия"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_gendarmerie_variantd_png.vtex",
+    "model": "ctm_gendarmerie/ctm_gendarmerie_variantd",
+    "agent_name": "Кандидат | Национална жандармерия"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_gendarmerie_variante_png.vtex",
+    "model": "ctm_gendarmerie/ctm_gendarmerie_variante",
+    "agent_name": "Офицер Жак Белтрам | Национална жандармерия"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_sas_variantf_png.vtex",
+    "model": "ctm_sas/ctm_sas_variantf",
+    "agent_name": "Офицер от ескадрила „B“ | САС"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_sas_variantg_png.vtex",
+    "model": "ctm_sas/ctm_sas_variantg",
+    "agent_name": "Офицер на ескадрон Д | НЗСАС"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variante_png.vtex",
+    "model": "ctm_st6/ctm_st6_variante",
+    "agent_name": "Войник от „Тюлени екип 6“ | ТЮЛЕН НСВК"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantg_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantg",
+    "agent_name": "Сачмата | ТЮЛЕН НСВК"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_varianti_png.vtex",
+    "model": "ctm_st6/ctm_st6_varianti",
+    "agent_name": "Подполковник Рикшоу | ТЮЛЕН НСВК"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantj_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantj",
+    "agent_name": "„Боровинковата  Сачма“ | ТЮЛЕН НСВК"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantk_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantk",
+    "agent_name": "Командос от III рота | КСС"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantl_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantl",
+    "agent_name": "„Два пъти“ Маккой | ТПКВС кавалерия"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantm_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantm",
+    "agent_name": "„Два пъти“ Маккой | ВВС ТПКВС САЩ"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantn_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantn",
+    "agent_name": "Старши лейтенант | I бразилски батальон"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_variante_png.vtex",
+    "model": "ctm_swat/ctm_swat_variante",
+    "agent_name": "Командир Мае „Мъртвешки хладната“ Джеймисън | СОТ"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_variantf_png.vtex",
+    "model": "ctm_swat/ctm_swat_variantf",
+    "agent_name": "I лейтенант Фарлоу | СОТ"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_variantg_png.vtex",
+    "model": "ctm_swat/ctm_swat_variantg",
+    "agent_name": "Джон „Ван Хийлън“ Каск | СОТ"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_varianth_png.vtex",
+    "model": "ctm_swat/ctm_swat_varianth",
+    "agent_name": "Специалист по биологични опасности | СОТ"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_varianti_png.vtex",
+    "model": "ctm_swat/ctm_swat_varianti",
+    "agent_name": "Сержант „Бомбсън“ | СОТ"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_variantj_png.vtex",
+    "model": "ctm_swat/ctm_swat_variantj",
+    "agent_name": "Специалист по химични опасности | СОТ"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_variantk_png.vtex",
+    "model": "ctm_swat/ctm_swat_variantk",
+    "agent_name": "Лейтенант „Природосъобразната“ Фарлоу | СОТ"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_variantf_png.vtex",
+    "model": "tm_balkan/tm_balkan_variantf",
+    "agent_name": "Драгомир | Сабя"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_variantg_png.vtex",
+    "model": "tm_balkan/tm_balkan_variantg",
+    "agent_name": "Резан „Навитакът“ | Сабя"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_varianth_png.vtex",
+    "model": "tm_balkan/tm_balkan_varianth",
+    "agent_name": "„Докторът“ Романов | Сабя"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_varianti_png.vtex",
+    "model": "tm_balkan/tm_balkan_varianti",
+    "agent_name": "Максимус | Сабя"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_variantj_png.vtex",
+    "model": "tm_balkan/tm_balkan_variantj",
+    "agent_name": "Черният вълк | Сабя"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_variantk_png.vtex",
+    "model": "tm_balkan/tm_balkan_variantk",
+    "agent_name": "Резан „Червеноризецът“ | Сабя"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_variantl_png.vtex",
+    "model": "tm_balkan/tm_balkan_variantl",
+    "agent_name": "Драгомир | Сабя — обикновен войник"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_varianta_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_varianta",
+    "agent_name": "Елитният трапер Солман | Партизанско военно дело"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantb_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantb",
+    "agent_name": "Красуотър „Забравеният“ | Партизанско военно дело"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantb2_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantb2",
+    "agent_name": "„Средно опечен“ Красуотър „Забравеният“ | Партизанско военно дело"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantc_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantc",
+    "agent_name": "Арно „Надрасналия“ | Партизанско военно дело"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantd_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantd",
+    "agent_name": "Полк. Мангос Дабиси | Партизанско военно дело"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variante_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variante",
+    "agent_name": "Сестрата „Пепелянка“ от революцията | Партизанско военно дело"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantf_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantf",
+    "agent_name": "Трапер агресор | Партизанско военно дело"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantf2_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantf2",
+    "agent_name": "Трапер | Партизанско военно дело"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_leet_variantf_png.vtex",
+    "model": "tm_leet/tm_leet_variantf",
+    "agent_name": "Елитният г-н Мухлик | Елитно подразделение"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_leet_variantg_png.vtex",
+    "model": "tm_leet/tm_leet_variantg",
+    "agent_name": "Приземен бунтовник | Елитно подразделение"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_leet_varianth_png.vtex",
+    "model": "tm_leet/tm_leet_varianth",
+    "agent_name": "Озирис | Елитно подразделение"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_leet_varianti_png.vtex",
+    "model": "tm_leet/tm_leet_varianti",
+    "agent_name": "Проф. Шахмат | Елитно подразделение"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_leet_variantj_png.vtex",
+    "model": "tm_leet/tm_leet_variantj",
+    "agent_name": "Джунглов бунтовник | Елитно подразделение"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_phoenix_variantf_png.vtex",
+    "model": "tm_phoenix/tm_phoenix_variantf",
+    "agent_name": "Изпълнител | Феникс"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_phoenix_variantg_png.vtex",
+    "model": "tm_phoenix/tm_phoenix_variantg",
+    "agent_name": "Прашката | Феникс"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_phoenix_varianth_png.vtex",
+    "model": "tm_phoenix/tm_phoenix_varianth",
+    "agent_name": "Войник | Феникс"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_phoenix_varianti_png.vtex",
+    "model": "tm_phoenix/tm_phoenix_varianti",
+    "agent_name": "Уличен боец | Феникс"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf_png.vtex",
+    "model": "tm_professional/tm_professional_varf",
+    "agent_name": "Сър „Проклетото Маями“ Даръл | Професионалистите"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf1_png.vtex",
+    "model": "tm_professional/tm_professional_varf1",
+    "agent_name": "Сър „Проклетият мълчалив“ Даръл | Професионалистите"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf2_png.vtex",
+    "model": "tm_professional/tm_professional_varf2",
+    "agent_name": "Сър „Проклетият черепоглав“ Даръл | Професионалистите"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf3_png.vtex",
+    "model": "tm_professional/tm_professional_varf3",
+    "agent_name": "Сър „Проклетият роялист“ Даръл | Професионалистите"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf4_png.vtex",
+    "model": "tm_professional/tm_professional_varf4",
+    "agent_name": "Сър „Проклетият гръмогласен“ Даръл | Професионалистите"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf5_png.vtex",
+    "model": "tm_professional/tm_professional_varf5",
+    "agent_name": "„Проклетият въоръжен“ Даръл | Професионалистите"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varg_png.vtex",
+    "model": "tm_professional/tm_professional_varg",
+    "agent_name": "„Касоразбивачът“ Волцман | Професионалистите"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varh_png.vtex",
+    "model": "tm_professional/tm_professional_varh",
+    "agent_name": "„Малкият“ Кев | Професионалистите"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_vari_png.vtex",
+    "model": "tm_professional/tm_professional_vari",
+    "agent_name": "Номер „К“ | Професионалистите"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varj_png.vtex",
+    "model": "tm_professional/tm_professional_varj",
+    "agent_name": "„Бегълката“ Сали | Професионалистите"
+  }
+]

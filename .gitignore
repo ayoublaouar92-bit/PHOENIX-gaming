@@ -1,0 +1,92 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+out/
+dist/
+build/
+release/
+coverage/
+*.tsbuildinfo
+
+# Local databases
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+/private-data/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Editors
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Local backups and generated trees
+backup/
+/backups/
+/_backup*/
+/_backup_sessions_headings_*
+/_broken*/
+/_stable_backup*/
+/_sessions_*_saved_*/
+/_source_backups_moved/
+/backup-*/
+/_share/
+/reports/
+/release-current/
+/nyrium-test/
+/Noxus-Campaign/
+tree.txt
+project-tree.txt
+project-structure.txt
+code-structure.txt
+structure.txt
+noxus-files.txt
+/reports*.txt
+/ps5-diagnostic.txt
+/ps5-core-files.txt
+
+# Local build outputs - do not upload to GitHub
+_share/manager-build/
+_share/noxus-kiosk-current.zip
+*.exe
+*.msi
+*.blockmap
+*.lnk
+/*.zip
+
+# Android local SDK/build
+.tools/
+apps/android-manager/local.properties
+apps/android-manager/.gradle/
+apps/android-manager/app/build/
+*.apk
+
+# Local page backups
+*.backup-*
+*.backup
+*.bak
+*.before-*
+*.parse-error-copy
+
+/apps/kiosk/config.json
+/release-kiosk/
+

@@ -1,0 +1,392 @@
+[
+  {
+    "team": 2,
+    "image": "",
+    "model": "null",
+    "agent_name": "Agent | Default"
+  },
+  {
+    "team": 3,
+    "image": "",
+    "model": "null",
+    "agent_name": "Agent | Default"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_diver_varianta_png.vtex",
+    "model": "ctm_diver/ctm_diver_varianta",
+    "agent_name": "Bnb. Davida \"Gözlük\" Fernandez | SEAL Kurbağa Adamı"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_diver_variantb_png.vtex",
+    "model": "ctm_diver/ctm_diver_variantb",
+    "agent_name": "Bnb. Frank \"Islak Çorap\" Baroud | SEAL Kurbağa Adamı"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_diver_variantc_png.vtex",
+    "model": "ctm_diver/ctm_diver_variantc",
+    "agent_name": "Üsteğmen Rex Krikey | SEAL Kurbağa Adamı"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_fbi_variantb_png.vtex",
+    "model": "ctm_fbi/ctm_fbi_variantb",
+    "agent_name": "Özel Ajan Ava | FBI"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_fbi_variantf_png.vtex",
+    "model": "ctm_fbi/ctm_fbi_variantf",
+    "agent_name": "Ajan | FBI SWAT"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_fbi_variantg_png.vtex",
+    "model": "ctm_fbi/ctm_fbi_variantg",
+    "agent_name": "Markus Delrow | FBI Rehine Kurtarma Ekibi"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_fbi_varianth_png.vtex",
+    "model": "ctm_fbi/ctm_fbi_varianth",
+    "agent_name": "Michael Syfers  | FBI Keskin Nişancısı"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_gendarmerie_varianta_png.vtex",
+    "model": "ctm_gendarmerie/ctm_gendarmerie_varianta",
+    "agent_name": "Sous-Lieutenant Medic | Gendarmerie Nationale"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_gendarmerie_variantb_png.vtex",
+    "model": "ctm_gendarmerie/ctm_gendarmerie_variantb",
+    "agent_name": "Chem-Haz Capitaine | Gendarmerie Nationale"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_gendarmerie_variantc_png.vtex",
+    "model": "ctm_gendarmerie/ctm_gendarmerie_variantc",
+    "agent_name": "Chef d'Escadron Rouchard | Gendarmerie Nationale"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_gendarmerie_variantd_png.vtex",
+    "model": "ctm_gendarmerie/ctm_gendarmerie_variantd",
+    "agent_name": "Aspirant | Gendarmerie Nationale"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_gendarmerie_variante_png.vtex",
+    "model": "ctm_gendarmerie/ctm_gendarmerie_variante",
+    "agent_name": "Officier Jacques Beltram | Gendarmerie Nationale"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_sas_variantf_png.vtex",
+    "model": "ctm_sas/ctm_sas_variantf",
+    "agent_name": "B Bölüğü Subayı | SAS"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_sas_variantg_png.vtex",
+    "model": "ctm_sas/ctm_sas_variantg",
+    "agent_name": "D Bölüğü Subayı | NZSAS"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variante_png.vtex",
+    "model": "ctm_st6/ctm_st6_variante",
+    "agent_name": "Seal Team 6 Askeri | NSWC SEAL"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantg_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantg",
+    "agent_name": "Saçma | NSWC SEAL"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_varianti_png.vtex",
+    "model": "ctm_st6/ctm_st6_varianti",
+    "agent_name": "Binbaşı Ricksaw | NSWC SEAL"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantj_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantj",
+    "agent_name": "\"Yaban Mersini\" Saçma | NSWC SEAL"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantk_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantk",
+    "agent_name": "3. Komando Bölüğü | KSK"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantl_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantl",
+    "agent_name": "\"Çift Dikiş\" McCoy | TACP Süvarisi"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantm_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantm",
+    "agent_name": "\"Çift Dikiş\" McCoy | USAF TACP"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantn_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantn",
+    "agent_name": "Primeiro Tenente | Brezilya 1. Taburu"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_variante_png.vtex",
+    "model": "ctm_swat/ctm_swat_variante",
+    "agent_name": "Bnb. Mae \"Donuk\" Jamison | SWAT"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_variantf_png.vtex",
+    "model": "ctm_swat/ctm_swat_variantf",
+    "agent_name": "Üsteğmen Farlow | SWAT"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_variantg_png.vtex",
+    "model": "ctm_swat/ctm_swat_variantg",
+    "agent_name": "John \"Van Healen\" Kask | SWAT"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_varianth_png.vtex",
+    "model": "ctm_swat/ctm_swat_varianth",
+    "agent_name": "Biyolojik Tehlike Uzmanı | SWAT"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_varianti_png.vtex",
+    "model": "ctm_swat/ctm_swat_varianti",
+    "agent_name": "Başçavuş Bombson | SWAT"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_variantj_png.vtex",
+    "model": "ctm_swat/ctm_swat_variantj",
+    "agent_name": "Kimyasal Tehlike Uzmanı | SWAT"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_variantk_png.vtex",
+    "model": "ctm_swat/ctm_swat_variantk",
+    "agent_name": "Üsteğmen \"Ağaç Sevici\" Farlow | SWAT"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_variantf_png.vtex",
+    "model": "tm_balkan/tm_balkan_variantf",
+    "agent_name": "Dragomir | Sabre"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_variantg_png.vtex",
+    "model": "tm_balkan/tm_balkan_variantg",
+    "agent_name": "Becerikli Rezan | Sabre"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_varianth_png.vtex",
+    "model": "tm_balkan/tm_balkan_varianth",
+    "agent_name": "\"Doktor\" Romanov | Sabre"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_varianti_png.vtex",
+    "model": "tm_balkan/tm_balkan_varianti",
+    "agent_name": "Maximus | Sabre"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_variantj_png.vtex",
+    "model": "tm_balkan/tm_balkan_variantj",
+    "agent_name": "Kara Kurt | Sabre"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_variantk_png.vtex",
+    "model": "tm_balkan/tm_balkan_variantk",
+    "agent_name": "Kırmızı Gömlek Rezan | Sabre"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_variantl_png.vtex",
+    "model": "tm_balkan/tm_balkan_variantl",
+    "agent_name": "Dragomir | Sabre Askeri"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_varianta_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_varianta",
+    "agent_name": "Seçkin Avcı Solman | Gerilla Savaşı"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantb_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantb",
+    "agent_name": "Unutulmuş Crasswater | Gerilla Savaşı"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantb2_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantb2",
+    "agent_name": "\"Orta Pişmiş\" Crasswater | Gerilla Savaşı"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantc_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantc",
+    "agent_name": "Azman Arno | Gerilla Savaşı"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantd_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantd",
+    "agent_name": "Albay Mangos Dabisi | Gerilla Savaşı"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variante_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variante",
+    "agent_name": "Devrimden Vypa Sista | Gerilla Savaşı"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantf_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantf",
+    "agent_name": "Saldırgan Avcı | Gerilla Savaşı"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantf2_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantf2",
+    "agent_name": "Avcı | Gerilla Savaşı"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_leet_variantf_png.vtex",
+    "model": "tm_leet/tm_leet_variantf",
+    "agent_name": "Seçkin Bay Muhlik | Seçkin Tayfa"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_leet_variantg_png.vtex",
+    "model": "tm_leet/tm_leet_variantg",
+    "agent_name": "Saha Asisi  | Seçkin Tayfa"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_leet_varianth_png.vtex",
+    "model": "tm_leet/tm_leet_varianth",
+    "agent_name": "Osiris | Seçkin Tayfa"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_leet_varianti_png.vtex",
+    "model": "tm_leet/tm_leet_varianti",
+    "agent_name": "Prof. Şahmat | Seçkin Tayfa"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_leet_variantj_png.vtex",
+    "model": "tm_leet/tm_leet_variantj",
+    "agent_name": "Orman Asisi | Seçkin Tayfa"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_phoenix_variantf_png.vtex",
+    "model": "tm_phoenix/tm_phoenix_variantf",
+    "agent_name": "İnfazcı | Anka"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_phoenix_variantg_png.vtex",
+    "model": "tm_phoenix/tm_phoenix_variantg",
+    "agent_name": "Sapan | Anka"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_phoenix_varianth_png.vtex",
+    "model": "tm_phoenix/tm_phoenix_varianth",
+    "agent_name": "Asker | Anka"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_phoenix_varianti_png.vtex",
+    "model": "tm_phoenix/tm_phoenix_varianti",
+    "agent_name": "Sokak Askeri | Anka"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf_png.vtex",
+    "model": "tm_professional/tm_professional_varf",
+    "agent_name": "Sör Kanlı Miami Darryl | Profesyoneller"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf1_png.vtex",
+    "model": "tm_professional/tm_professional_varf1",
+    "agent_name": "Sör Kanlı Sessiz Darryl | Profesyoneller"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf2_png.vtex",
+    "model": "tm_professional/tm_professional_varf2",
+    "agent_name": "Sör Kanlı Kurukafa Darryl | Profesyoneller"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf3_png.vtex",
+    "model": "tm_professional/tm_professional_varf3",
+    "agent_name": "Sör Kanlı Royale Darryl | Profesyoneller"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf4_png.vtex",
+    "model": "tm_professional/tm_professional_varf4",
+    "agent_name": "Sör Kanlı Geveze Darryl | Profesyoneller"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf5_png.vtex",
+    "model": "tm_professional/tm_professional_varf5",
+    "agent_name": "Meteliksiz Kanlı Darryl | Profesyoneller"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varg_png.vtex",
+    "model": "tm_professional/tm_professional_varg",
+    "agent_name": "Kasa Hırsızı Voltzmann | Profesyoneller"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varh_png.vtex",
+    "model": "tm_professional/tm_professional_varh",
+    "agent_name": "Küçük Kev | Profesyoneller"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_vari_png.vtex",
+    "model": "tm_professional/tm_professional_vari",
+    "agent_name": "Sayı K | Profesyoneller"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varj_png.vtex",
+    "model": "tm_professional/tm_professional_varj",
+    "agent_name": "Doğaçlama Ustası Sally | Profesyoneller"
+  }
+]

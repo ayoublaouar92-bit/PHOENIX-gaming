@@ -1,0 +1,327 @@
+﻿import { ipcMain } from "electron";
+import net from "node:net";
+import fs from "node:fs";
+import path from "node:path";
+import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
+import { audit, requireAdmin, requireStaff } from "./staff";
+import { getSetting, setSetting } from "./settings";
+
+type CounterStrikeConfig = { host: string; port: number; hasPassword: boolean };
+type StoredConfig = { host: string; port: number; password: string };
+type RconPacket = { id: number; type: number; body: string };
+
+const CONFIG_KEY = "counterStrike.rcon";
+const CFG_COMMANDS_KEY = "counterStrike.cfgCommands";
+const DEFAULT_CFG_COMMANDS = [
+  "mp_friendlyfire 0",
+  "mp_overtime_enable 1",
+  "mp_freezetime 15",
+  "mp_restartgame 1",
+].join("\n");
+const SERVERDATA_RESPONSE_VALUE = 0;
+const SERVERDATA_EXECCOMMAND = 2;
+const SERVERDATA_AUTH_RESPONSE = 2;
+const SERVERDATA_AUTH = 3;
+
+function registerHandler(channel: string, handler: (...args: unknown[]) => unknown) {
+  ipcMain.removeHandler(channel);
+  ipcMain.handle(channel, handler);
+}
+
+function normalizeConfig(input: Partial<StoredConfig>): StoredConfig {
+  const host = String(input.host || "").trim();
+  const port = Math.floor(Number(input.port || 27015));
+  const password = String(input.password || "");
+  if (!host) throw new Error("Counter-Strike server host is required");
+  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("Counter-Strike server port must be between 1 and 65535");
+  return { host, port, password };
+}
+
+function loadStoredConfig(db: any): StoredConfig {
+  const raw = getSetting(db, CONFIG_KEY);
+  if (!raw) return { host: "", port: 27015, password: "" };
+  try { return normalizeConfig(JSON.parse(raw)); } catch { return { host: "", port: 27015, password: "" }; }
+}
+
+
+function normalizeCfgCommands(input: unknown) {
+  const commands = String(input || "")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("//") && !line.startsWith("#"));
+
+  if (!commands.length) throw new Error("CFG commands are required");
+  if (commands.length > 100) throw new Error("CFG commands list is too long");
+
+  for (const command of commands) {
+    if (command.length > 500) throw new Error("One CFG command is too long");
+    if (/[\r\n]/.test(command)) throw new Error("CFG command cannot contain line breaks");
+  }
+
+  return commands.join("\n");
+}
+
+function loadCfgCommands(db: any) {
+  const raw = getSetting(db, CFG_COMMANDS_KEY);
+  if (!raw) return DEFAULT_CFG_COMMANDS;
+  try {
+    return normalizeCfgCommands(raw);
+  } catch {
+    return DEFAULT_CFG_COMMANDS;
+  }
+}
+
+async function runCfgCommands(db: any, config: StoredConfig) {
+  const commandsText = loadCfgCommands(db);
+  const commands = commandsText.split("\n").map((line) => line.trim()).filter(Boolean);
+  const responses: Array<{ command: string; response: string }> = [];
+
+  for (const command of commands) {
+    const response = await sourceRcon(config, command);
+    responses.push({ command, response });
+  }
+
+  return {
+    command: commands.join("; "),
+    response: responses.map((item) => item.response).filter(Boolean).join("\n"),
+    responses,
+  };
+}
+
+
+type Cs2ProcessInput = { gameBinPath?: string; map?: string; hostname?: string; rconPassword?: string; port?: number; lan?: boolean };
+let cs2Process: ChildProcessWithoutNullStreams | null = null;
+let cs2StartedAt: string | null = null;
+let cs2LastOutput = "";
+
+function resolveCs2Exe(gameBinPath?: string) {
+  const raw = String(gameBinPath || DEFAULT_CS2_BIN_PATH).trim();
+  const normalized = path.normalize(raw);
+  if (normalized.toLowerCase().endsWith("cs2.exe")) return normalized;
+  return path.join(normalized, "cs2.exe");
+}
+function appendCs2Output(chunk: Buffer | string) {
+  cs2LastOutput += String(chunk);
+  if (cs2LastOutput.length > 12000) cs2LastOutput = cs2LastOutput.slice(-12000);
+}
+function cs2ProcessStatus() {
+  return { running: Boolean(cs2Process && !cs2Process.killed && cs2Process.exitCode === null), pid: cs2Process?.pid ?? null, startedAt: cs2StartedAt, output: cs2LastOutput };
+}
+function startCs2Server(input?: Cs2ProcessInput) {
+  if (cs2Process && cs2Process.exitCode === null) return cs2ProcessStatus();
+  const exePath = resolveCs2Exe(input?.gameBinPath);
+  if (!fs.existsSync(exePath)) throw new Error(`cs2.exe not found: ${exePath}`);
+  const map = String(input?.map || "de_dust2").trim() || "de_dust2";
+  const hostname = String(input?.hostname || "NOXUS GAMING CS2").trim() || "NOXUS GAMING CS2";
+  const port = Math.floor(Number(input?.port || 27015));
+  const rconPassword = String(input?.rconPassword || "1234");
+  const lan = input?.lan !== false;
+  const args = ["-dedicated", "-usercon", "+game_type", "0", "+game_mode", "1", "+sv_lan", lan ? "1" : "0", "+map", map, "+port", String(port), "+rcon_password", rconPassword, "+hostname", hostname];
+  cs2LastOutput = `Starting: ${exePath} ${args.join(" ")}\n`;
+  cs2Process = spawn(exePath, args, { cwd: path.dirname(exePath), windowsHide: false, detached: false });
+  cs2StartedAt = new Date().toISOString();
+  cs2Process.stdout.on("data", appendCs2Output);
+  cs2Process.stderr.on("data", appendCs2Output);
+  cs2Process.once("exit", (code, signal) => appendCs2Output(`\nCS2 server exited. Code: ${code ?? ""} Signal: ${signal ?? ""}\n`));
+  cs2Process.once("error", (error) => appendCs2Output(`\nCS2 server error: ${error.message}\n`));
+  return cs2ProcessStatus();
+}
+function stopCs2Server() {
+  if (!cs2Process || cs2Process.exitCode !== null) return cs2ProcessStatus();
+  try { cs2Process.kill("SIGTERM"); } catch {}
+  return cs2ProcessStatus();
+}
+
+function publicConfig(config: StoredConfig): CounterStrikeConfig {
+  return { host: config.host, port: config.port, hasPassword: Boolean(config.password) };
+}
+
+function createPacket(id: number, type: number, body: string) {
+  const payload = Buffer.from(body, "utf8");
+  const packet = Buffer.alloc(4 + 4 + 4 + payload.length + 2);
+  packet.writeInt32LE(packet.length - 4, 0);
+  packet.writeInt32LE(id, 4);
+  packet.writeInt32LE(type, 8);
+  payload.copy(packet, 12);
+  return packet;
+}
+
+function readPackets(buffer: Buffer) {
+  const packets: RconPacket[] = [];
+  let offset = 0;
+  while (buffer.length - offset >= 4) {
+    const size = buffer.readInt32LE(offset);
+    if (size < 10 || buffer.length - offset < size + 4) break;
+    const id = buffer.readInt32LE(offset + 4);
+    const type = buffer.readInt32LE(offset + 8);
+    const bodyEnd = offset + 4 + size - 2;
+    const body = buffer.subarray(offset + 12, bodyEnd).toString("utf8");
+    packets.push({ id, type, body });
+    offset += size + 4;
+  }
+  return { packets, remaining: buffer.subarray(offset) };
+}
+
+function sourceRcon(config: StoredConfig, command: string): Promise<string> {
+  if (!config.password) return Promise.reject(new Error("Set the RCON password before sending commands"));
+
+  return new Promise((resolve, reject) => {
+    const socket = net.createConnection({ host: config.host, port: config.port });
+    const authId = Math.floor(Math.random() * 1000000000) + 1;
+    const commandId = authId + 1;
+    let incoming = Buffer.alloc(0);
+    let authenticated = false;
+    let output = "";
+    let doneTimer: NodeJS.Timeout | null = null;
+    let settled = false;
+
+    const finish = (error?: Error) => {
+      if (settled) return;
+      settled = true;
+      if (doneTimer) clearTimeout(doneTimer);
+      socket.destroy();
+      if (error) reject(error); else resolve(output.trim());
+    };
+    const timeout = setTimeout(() => finish(new Error("Counter-Strike server did not respond")), 5000);
+
+    socket.once("error", (error) => { clearTimeout(timeout); finish(error); });
+    socket.once("connect", () => socket.write(createPacket(authId, SERVERDATA_AUTH, config.password)));
+    socket.on("data", (data) => {
+      incoming = Buffer.concat([incoming, data]);
+      const parsed = readPackets(incoming);
+      incoming = parsed.remaining;
+      for (const packet of parsed.packets) {
+        if (!authenticated && packet.type === SERVERDATA_AUTH_RESPONSE) {
+          if (packet.id === -1) { clearTimeout(timeout); finish(new Error("RCON password was rejected")); return; }
+          if (packet.id === authId) {
+            authenticated = true;
+            socket.write(createPacket(commandId, SERVERDATA_EXECCOMMAND, command));
+          }
+          continue;
+        }
+        if (authenticated && packet.id === commandId && packet.type === SERVERDATA_RESPONSE_VALUE) {
+          output += packet.body;
+          if (doneTimer) clearTimeout(doneTimer);
+          doneTimer = setTimeout(() => { clearTimeout(timeout); finish(); }, 180);
+        }
+      }
+    });
+  });
+}
+
+function parseStatus(raw: string) {
+  const hostname = raw.match(/hostname\s*:\s*(.+)/i)?.[1]?.trim() || "Unknown server";
+  const map = raw.match(/map\s*:\s*([^\s]+)/i)?.[1]?.trim() || "Unknown";
+  const playersLine = raw.match(/players\s*:\s*([^\n]+)/i)?.[1]?.trim() || "Unknown";
+  return { hostname, map, playersLine, raw };
+}
+
+function commandForAction(action: string, value?: string | number | boolean) {
+  switch (action) {
+    case "restart": return `mp_restartgame ${Math.max(1, Math.min(60, Number(value || 1)))}`;
+    case "cfg": return "__CFG_FROM_DATABASE__";
+    case "pause": return "pause";
+    case "friendly-fire": return `mp_friendlyfire ${value ? 1 : 0}`;
+    case "add-bot": return "bot_add";
+    case "remove-bots": return "bot_kick";
+    case "change-map":
+    case "change-map-cfg": {
+      const map = String(value || "").trim();
+      if (!/^[A-Za-z0-9_-]+$/.test(map)) throw new Error("Map name contains unsupported characters");
+      return `host_writeconfig; map ${map}`;
+    }
+    case "broadcast": {
+      const message = String(value || "").trim();
+      if (!message) throw new Error("Broadcast message is required");
+      return `say ${message.replace(/[\r\n]/g, " ")}`;
+    }
+    default: throw new Error("Unknown Counter-Strike server action");
+  }
+}
+
+export function registerCounterStrikeHandlers(db: any) {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS cs_map_events (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      mapName TEXT NOT NULL,
+      action TEXT NOT NULL,
+      createdAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+    CREATE INDEX IF NOT EXISTS idx_cs_map_events_created ON cs_map_events(createdAt);
+  `);
+
+  registerHandler("cs:get-config", () => publicConfig(loadStoredConfig(db)));
+
+  registerHandler("cs:update-config", (_event, input: Partial<StoredConfig>) => {
+    requireAdmin(db, "CS_SERVER_CONFIG_UPDATE");
+    const current = loadStoredConfig(db);
+    const next = normalizeConfig({ host: input?.host ?? current.host, port: input?.port ?? current.port, password: input?.password === undefined || input.password === "" ? current.password : input.password });
+    setSetting(db, CONFIG_KEY, JSON.stringify(next));
+    audit(db, { action: "CS_SERVER_CONFIG_UPDATED", entity: "app_settings", details: JSON.stringify({ host: next.host, port: next.port, hasPassword: Boolean(next.password) }) });
+    return publicConfig(next);
+  });
+
+
+
+  registerHandler("cs:get-cfg-commands", () => {
+    requireStaff(db, "CS_SERVER_CFG_VIEW");
+    return { commands: loadCfgCommands(db) };
+  });
+
+  registerHandler("cs:update-cfg-commands", (_event, input: { commands?: string }) => {
+    requireAdmin(db, "CS_SERVER_CFG_UPDATE");
+    const commands = normalizeCfgCommands(input?.commands || "");
+    setSetting(db, CFG_COMMANDS_KEY, commands);
+    audit(db, { action: "CS_SERVER_CFG_UPDATED", entity: "app_settings", details: JSON.stringify({ lineCount: commands.split("\n").length }) });
+    return { commands };
+  });
+
+  registerHandler("cs:process-status", () => { requireStaff(db, "CS_SERVER_PROCESS_STATUS"); return cs2ProcessStatus(); });
+  registerHandler("cs:start-server", (_event, input?: Cs2ProcessInput) => { requireAdmin(db, "CS_SERVER_PROCESS_START"); const result = startCs2Server(input); audit(db, { action: "CS_SERVER_PROCESS_STARTED", entity: "counter_strike", details: JSON.stringify({ pid: result.pid }) }); return result; });
+  registerHandler("cs:stop-server", () => { requireAdmin(db, "CS_SERVER_PROCESS_STOP"); const result = stopCs2Server(); audit(db, { action: "CS_SERVER_PROCESS_STOPPED", entity: "counter_strike", details: JSON.stringify({ pid: result.pid }) }); return result; });
+
+  registerHandler("cs:get-status", async () => {
+    requireStaff(db, "CS_SERVER_STATUS");
+    const config = loadStoredConfig(db);
+    const status = parseStatus(await sourceRcon(config, "status"));
+    audit(db, { action: "CS_SERVER_STATUS_VIEWED", entity: "counter_strike" });
+    return { ...status, host: config.host, port: config.port };
+  });
+
+  registerHandler("cs:action", async (_event, data: { action: string; value?: string | number | boolean }) => {
+    requireStaff(db, "CS_SERVER_ACTION");
+    const config = loadStoredConfig(db);
+    const action = String(data?.action || "");
+    const command = commandForAction(action, data?.value);
+    if (action === "cfg") {
+      const result = await runCfgCommands(db, config);
+      audit(db, { action: "CS_SERVER_ACTION", entity: "counter_strike", details: JSON.stringify({ action: data.action, command: result.command }) });
+      return result;
+    }
+    const response = await sourceRcon(config, command);
+    if (action === "change-map" || action === "change-map-cfg") {
+      const mapName = String(data?.value || "").trim();
+      if (mapName) {
+        db.prepare(
+          `INSERT INTO cs_map_events (mapName, action, createdAt) VALUES (?, ?, ?)`,
+        ).run(mapName, action, new Date().toISOString());
+      }
+    }
+    audit(db, { action: "CS_SERVER_ACTION", entity: "counter_strike", details: JSON.stringify({ action: data.action, command }) });
+    return { command, response };
+  });
+
+  registerHandler("cs:command", async (_event, commandInput: string) => {
+    requireStaff(db, "CS_SERVER_COMMAND");
+    const command = String(commandInput || "").trim().replace(/[\r\n]/g, " ");
+    if (!command) throw new Error("Console command is required");
+    if (command.length > 500) throw new Error("Console command is too long");
+    const response = await sourceRcon(loadStoredConfig(db), command);
+    audit(db, { action: "CS_SERVER_COMMAND", entity: "counter_strike", details: JSON.stringify({ command }) });
+    return { command, response };
+  });
+}
+
+

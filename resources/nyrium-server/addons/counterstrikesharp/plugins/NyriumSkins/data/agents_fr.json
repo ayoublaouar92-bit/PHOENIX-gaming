@@ -1,0 +1,392 @@
+[
+  {
+    "team": 2,
+    "image": "",
+    "model": "null",
+    "agent_name": "Agent | Default"
+  },
+  {
+    "team": 3,
+    "image": "",
+    "model": "null",
+    "agent_name": "Agent | Default"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_diver_varianta_png.vtex",
+    "model": "ctm_diver/ctm_diver_varianta",
+    "agent_name": "Commandante Davida Fernandez les Lunettes | Nageuse de combat des SEAL"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_diver_variantb_png.vtex",
+    "model": "ctm_diver/ctm_diver_variantb",
+    "agent_name": "Commandant Frank Baroud la Chaussette mouillée | Nageur de combat des SEAL"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_diver_variantc_png.vtex",
+    "model": "ctm_diver/ctm_diver_variantc",
+    "agent_name": "Lieutenant Rex Krikey | Nageur de combat des SEAL"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_fbi_variantb_png.vtex",
+    "model": "ctm_fbi/ctm_fbi_variantb",
+    "agent_name": "Agente spéciale Ava | FBI"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_fbi_variantf_png.vtex",
+    "model": "ctm_fbi/ctm_fbi_variantf",
+    "agent_name": "Opérateur | SWAT du FBI"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_fbi_variantg_png.vtex",
+    "model": "ctm_fbi/ctm_fbi_variantg",
+    "agent_name": "Markus Delrow | Équipe de secours d'otages du FBI"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_fbi_varianth_png.vtex",
+    "model": "ctm_fbi/ctm_fbi_varianth",
+    "agent_name": "Michael Syfers  | Sniper du FBI"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_gendarmerie_varianta_png.vtex",
+    "model": "ctm_gendarmerie/ctm_gendarmerie_varianta",
+    "agent_name": "Infirmier sous-lieutenant | Gendarmerie nationale"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_gendarmerie_variantb_png.vtex",
+    "model": "ctm_gendarmerie/ctm_gendarmerie_variantb",
+    "agent_name": "Capitaine des risques chimiques | Gendarmerie nationale"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_gendarmerie_variantc_png.vtex",
+    "model": "ctm_gendarmerie/ctm_gendarmerie_variantc",
+    "agent_name": "Cheffe d'escadron Rouchard | Gendarmerie nationale"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_gendarmerie_variantd_png.vtex",
+    "model": "ctm_gendarmerie/ctm_gendarmerie_variantd",
+    "agent_name": "Aspirant | Gendarmerie nationale"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_gendarmerie_variante_png.vtex",
+    "model": "ctm_gendarmerie/ctm_gendarmerie_variante",
+    "agent_name": "Officier Jacques Beltram | Gendarmerie nationale"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_sas_variantf_png.vtex",
+    "model": "ctm_sas/ctm_sas_variantf",
+    "agent_name": "Officier de l'escadron B | SAS"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_sas_variantg_png.vtex",
+    "model": "ctm_sas/ctm_sas_variantg",
+    "agent_name": "Unité de l'escadron D | NZSAS"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variante_png.vtex",
+    "model": "ctm_st6/ctm_st6_variante",
+    "agent_name": "Soldat de la Seal Team 6 | NSWC SEAL"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantg_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantg",
+    "agent_name": "Chevrotine | NSWC SEAL"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_varianti_png.vtex",
+    "model": "ctm_st6/ctm_st6_varianti",
+    "agent_name": "Lieutenant-commandant Ricksaw | NSWC SEAL"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantj_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantj",
+    "agent_name": "Chevrotine « Myrtille » | NSWC SEAL"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantk_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantk",
+    "agent_name": "Soldat de la 3ᵉ compagnie de commandos | KSK"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantl_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantl",
+    "agent_name": "McCoy « Doublette » | Cavalerie du TACP"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantm_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantm",
+    "agent_name": "McCoy « doublette » | USAF TACP"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_st6_variantn_png.vtex",
+    "model": "ctm_st6/ctm_st6_variantn",
+    "agent_name": "Primeiro-Tenente | 1ᵉʳ bataillon brésilien"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_variante_png.vtex",
+    "model": "ctm_swat/ctm_swat_variante",
+    "agent_name": "CF Mae « Sang-froid » Jamison | SWAT"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_variantf_png.vtex",
+    "model": "ctm_swat/ctm_swat_variantf",
+    "agent_name": "1ʳᵉ lieutenante Farlow | SWAT"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_variantg_png.vtex",
+    "model": "ctm_swat/ctm_swat_variantg",
+    "agent_name": "John « Van Healen » Kask | SWAT"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_varianth_png.vtex",
+    "model": "ctm_swat/ctm_swat_varianth",
+    "agent_name": "Spécialiste des risques biologiques | SWAT"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_varianti_png.vtex",
+    "model": "ctm_swat/ctm_swat_varianti",
+    "agent_name": "Sergent Bombson | SWAT"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_variantj_png.vtex",
+    "model": "ctm_swat/ctm_swat_variantj",
+    "agent_name": "Spécialiste des risques chimiques | SWAT"
+  },
+  {
+    "team": 3,
+    "image": "s2r://panorama/images/econ/characters/customplayer_ctm_swat_variantk_png.vtex",
+    "model": "ctm_swat/ctm_swat_variantk",
+    "agent_name": "Lieutenant Farlow l'Écolo | SWAT"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_variantf_png.vtex",
+    "model": "tm_balkan/tm_balkan_variantf",
+    "agent_name": "Dragomir | Sabre"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_variantg_png.vtex",
+    "model": "tm_balkan/tm_balkan_variantg",
+    "agent_name": "Rezan toujours prêt | Sabre"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_varianth_png.vtex",
+    "model": "tm_balkan/tm_balkan_varianth",
+    "agent_name": "Le « docteur » Romanov | Sabre"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_varianti_png.vtex",
+    "model": "tm_balkan/tm_balkan_varianti",
+    "agent_name": "Maximus | Sabre"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_variantj_png.vtex",
+    "model": "tm_balkan/tm_balkan_variantj",
+    "agent_name": "Blackwolf | Sabre"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_variantk_png.vtex",
+    "model": "tm_balkan/tm_balkan_variantk",
+    "agent_name": "Rezan la chemise rouge | Sabre"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_balkan_variantl_png.vtex",
+    "model": "tm_balkan/tm_balkan_variantl",
+    "agent_name": "Dragomir | fantassin du Sabre"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_varianta_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_varianta",
+    "agent_name": "Trappeur d'élite Solman | Guérilla"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantb_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantb",
+    "agent_name": "Crasswater l'Oublié | Guérilla"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantb2_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantb2",
+    "agent_name": "Crasswater « saignant » | Guérilla"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantc_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantc",
+    "agent_name": "Arno l'Exubérant | Guérilla"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantd_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantd",
+    "agent_name": "Colonel Mangos Dabisi | Guérilla"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variante_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variante",
+    "agent_name": "Vypa, sœur de la révolution | Guérilla"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantf_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantf",
+    "agent_name": "Trappeur-agresseur | Guérilla"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_jungle_raider_variantf2_png.vtex",
+    "model": "tm_jungle_raider/tm_jungle_raider_variantf2",
+    "agent_name": "Trappeur | Guérilla"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_leet_variantf_png.vtex",
+    "model": "tm_leet/tm_leet_variantf",
+    "agent_name": "Chef d'élite M. Muhlik | Unité d'élite"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_leet_variantg_png.vtex",
+    "model": "tm_leet/tm_leet_variantg",
+    "agent_name": "Rebelle de terrain  | Unité d'élite"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_leet_varianth_png.vtex",
+    "model": "tm_leet/tm_leet_varianth",
+    "agent_name": "Osiris | Unité d'élite"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_leet_varianti_png.vtex",
+    "model": "tm_leet/tm_leet_varianti",
+    "agent_name": "Pr Shahmat | Unité d'élite"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_leet_variantj_png.vtex",
+    "model": "tm_leet/tm_leet_variantj",
+    "agent_name": "Rebelle de la jungle | Unité d'élite"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_phoenix_variantf_png.vtex",
+    "model": "tm_phoenix/tm_phoenix_variantf",
+    "agent_name": "Homme de main | Phoenix"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_phoenix_variantg_png.vtex",
+    "model": "tm_phoenix/tm_phoenix_variantg",
+    "agent_name": "Le survivaliste | Phoenix"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_phoenix_varianth_png.vtex",
+    "model": "tm_phoenix/tm_phoenix_varianth",
+    "agent_name": "Soldat | Phoenix"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_phoenix_varianti_png.vtex",
+    "model": "tm_phoenix/tm_phoenix_varianti",
+    "agent_name": "Soldat de rue | Phoenix"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf_png.vtex",
+    "model": "tm_professional/tm_professional_varf",
+    "agent_name": "Monsieur « p… de Miami » Darryl | Les Pros"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf1_png.vtex",
+    "model": "tm_professional/tm_professional_varf1",
+    "agent_name": "Monsieur « p… de silence » Darryl | Les Pros"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf2_png.vtex",
+    "model": "tm_professional/tm_professional_varf2",
+    "agent_name": "Monsieur « p… de tête de mort » Darryl | Les Pros"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf3_png.vtex",
+    "model": "tm_professional/tm_professional_varf3",
+    "agent_name": "Monsieur « p… » Darryl royal | Les Pros"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf4_png.vtex",
+    "model": "tm_professional/tm_professional_varf4",
+    "agent_name": "Monsieur « p… de grande gueule » Darryl | Les Pros"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varf5_png.vtex",
+    "model": "tm_professional/tm_professional_varf5",
+    "agent_name": "Darryl « p… de fauché » | Les Pros"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varg_png.vtex",
+    "model": "tm_professional/tm_professional_varg",
+    "agent_name": "Voltzmann « craque-coffre » | Les Pros"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varh_png.vtex",
+    "model": "tm_professional/tm_professional_varh",
+    "agent_name": "Petit Kev | Les Pros"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_vari_png.vtex",
+    "model": "tm_professional/tm_professional_vari",
+    "agent_name": "Nombre K | Les Pros"
+  },
+  {
+    "team": 2,
+    "image": "s2r://panorama/images/econ/characters/customplayer_tm_professional_varj_png.vtex",
+    "model": "tm_professional/tm_professional_varj",
+    "agent_name": "Sally l'escampette | Les Pros"
+  }
+]

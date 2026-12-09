@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Noxus Kiosk</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 28px; font: 15px "Segoe UI", sans-serif; background: radial-gradient(ellipse at top, #4a2818, #101014 62%); color: #f7f3ef; }
+  main { width: min(100%, 560px); border: 1px solid #ad622d; border-radius: 18px; padding: 32px; background: #17171c; box-shadow: 0 22px 56px #0008; }
+  h1 { margin: 0 0 8px; font-size: 29px; }
+  p { color: #c5bfba; line-height: 1.45; }
+  label { display: grid; gap: 6px; margin: 18px 0; }
+  label.option { display: flex; align-items: center; }
+  input[type=checkbox] { width: auto; }
+  [hidden] { display: none !important; }
+  input, select { width: 100%; padding: 10px 12px; border: 1px solid #ffffff35; border-radius: 8px; background: #101014; color: inherit; font: inherit; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  button { flex: 1; min-height: 42px; padding: 8px 12px; border: 1px solid #ffffff45; border-radius: 8px; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+  button[type=submit] { background: #ee812f; border-color: #ee812f; color: #15100a; font-weight: 650; }
+  button:disabled { opacity: .5; cursor: default; }
+  #status { min-height: 24px; }
+  #status[data-result=ok] { color: #86efac; }
+  #status[data-result=error] { color: #fca5a5; }
+</style>
+<main>
+  <h1 id="title">Connect this station</h1>
+  <p id="help">Open Settings → Kiosk stations in Noxus Manager to get the address and pairing code.</p>
+  <form id="setup">
+    <label>Manager address <input id="address" name="address" required placeholder="192.0.2.10:3939" spellcheck="false"></label>
+    <label>Network adapter (MAC) <select id="mac" name="mac" required></select></label>
+    <label id="code-label">Pairing code <input id="code" name="code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required autocomplete="off" spellcheck="false"></label>
+    <label class="option" id="startup-label" hidden><input id="startup" type="checkbox">Start Kiosk when I sign in to Windows</label>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div class="actions">
+      <button id="test" type="button">Test connection</button>
+      <button id="save" type="submit" disabled>Pair station</button>
+    </div>
+  </form>
+</main>
+<script>
+  const form = document.getElementById("setup");
+  const address = document.getElementById("address");
+  const mac = document.getElementById("mac");
+  const code = document.getElementById("code");
+  const status = document.getElementById("status");
+  const test = document.getElementById("test");
+  const save = document.getElementById("save");
+  const startup = document.getElementById("startup");
+  let verified = "";
+  function show(message, kind) { status.textContent = message; status.dataset.result = kind; }
+  function busy(value) {
+    test.disabled = value;
+    save.disabled = value || !verified || verified !== address.value.trim();
+  }
+  window.kioskApi.setupInfo().then((info) => {
+    address.value = info.managerUrl;
+    document.getElementById("startup-label").hidden = !info.packaged;
+    startup.checked = Boolean(info.launchAtLogin);
+    for (const value of info.macs) mac.add(new Option(value, value));
+    if (info.mac && info.macs.includes(info.mac)) mac.value = info.mac;
+    if (!info.macs.length) show("Connect a network adapter and reopen setup.", "error");
+    if (info.paired) {
+      document.getElementById("title").textContent = "Station settings";
+      document.getElementById("help").textContent = "Change the address of the same paired Manager.";
+      document.getElementById("code-label").hidden = true;
+      code.required = false;
+      mac.disabled = true;
+      save.textContent = "Save address";
+    }
+  }).catch(error => show(error.message, "error"));
+  address.addEventListener("input", () => { verified = ""; save.disabled = true; show("", ""); });
+  test.addEventListener("click", async () => {
+    if (!address.reportValidity()) return;
+    const target = address.value.trim();
+    verified = "";
+    busy(true);
+    try {
+      await window.kioskApi.testConnection(target);
+      if (target === address.value.trim()) { verified = target; show("Manager reachable", "ok"); }
+    } catch (error) { show(error.message, "error"); }
+    finally { busy(false); }
+  });
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!verified || verified !== address.value.trim()) return;
+    busy(true);
+    try { await window.kioskApi.saveStation({ address: verified, mac: mac.value, code: code.value.trim(), launchAtLogin: startup.checked }); }
+    catch (error) { show(error.message, "error"); busy(false); }
+  });
+</script>
+</html>

@@ -1,0 +1,19 @@
+{
+    "name": "noxus-kiosk",
+    "private": true,
+    "version": "0.1.0",
+    "main": "dist/main.js",
+    "scripts": {
+        "dev": "pnpm build && electron .",
+        "build": "node ./scripts/build.mjs",
+        "start": "electron .",
+        "dist": "pnpm run build && electron-builder --win --x64 --config electron-builder.yml"
+    },
+    "devDependencies": {
+        "@types/node": "24.13.3",
+        "electron": "^34.5.8",
+        "esbuild": "^0.28.1",
+        "tsx": "^4.19.0",
+        "typescript": "^5.7.0"
+    }
+}

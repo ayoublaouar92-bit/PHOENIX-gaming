@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>Library</OutputType>
+    <AssemblyName>NoxusMapVote</AssemblyName>
+    <CssRoot>C:\Program Files (x86)\Steam\steamapps\common\Counter-Strike Global Offensive\game\csgo\addons\counterstrikesharp</CssRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(CssRoot)\dotnet\shared\Microsoft.NETCore.App\10.0.3\System.Runtime.dll" Private="false" />
+    <Reference Include="$(CssRoot)\dotnet\shared\Microsoft.NETCore.App\10.0.3\System.Private.CoreLib.dll" Private="false" />
+    <Reference Include="$(CssRoot)\dotnet\shared\Microsoft.NETCore.App\10.0.3\System.Collections.dll" Private="false" />
+    <Reference Include="$(CssRoot)\dotnet\shared\Microsoft.NETCore.App\10.0.3\System.Linq.dll" Private="false" />
+    <Reference Include="$(CssRoot)\dotnet\shared\Microsoft.NETCore.App\10.0.3\System.Text.RegularExpressions.dll" Private="false" />
+    <Reference Include="$(CssRoot)\dotnet\shared\Microsoft.NETCore.App\10.0.3\System.IO.FileSystem.dll" Private="false" />
+    <Reference Include="$(CssRoot)\dotnet\shared\Microsoft.NETCore.App\10.0.3\System.Console.dll" Private="false" />
+    <Reference Include="$(CssRoot)\api\CounterStrikeSharp.API.dll" Private="false" />
+  </ItemGroup>
+</Project>

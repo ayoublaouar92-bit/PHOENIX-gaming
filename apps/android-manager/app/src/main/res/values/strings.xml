@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Noxus Arena</string>
+    <string name="setup_title">Phone Manager</string>
+    <string name="setup_hint">Paste the Manager link from Settings. Example: http://192.168.100.100:3940</string>
+    <string name="url_hint">http://192.168.x.x:3940</string>
+    <string name="open_manager">Open Manager</string>
+    <string name="change_server">Change server</string>
+    <string name="reload">Reload</string>
+</resources>

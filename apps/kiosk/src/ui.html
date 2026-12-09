@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Noxus Kiosk</title>
+  <style>
+:root{--bg:#10090b;--card:rgba(28,18,20,.84);--red:#e2072c;--red-neon:#ff174d;--gold:#ffd166;--green:#16d878;--text:#f4f7fa;--muted:#9ba7b3}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Segoe UI,Arial,sans-serif;color:var(--text);background:#10090b}.bg{position:fixed;inset:0;z-index:0;background:#10090b;overflow:hidden}.bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.bg:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(12,5,7,.72),rgba(31,10,15,.56) 47%,rgba(9,6,7,.7)),radial-gradient(circle at 14% 18%,rgba(226,7,44,.2),transparent 29%),radial-gradient(circle at 86% 80%,rgba(255,209,102,.12),transparent 24%)}.bg:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:42px 42px}.wrap{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,560px);gap:56px;align-items:center;padding:6vw}.brand{max-width:640px}.logo{display:inline-flex;align-items:center;gap:13px;font-weight:900;letter-spacing:.22em;font-size:18px}.logo i{width:48px;height:48px;border-radius:15px;background:url("./noxus-arena-emblem.jpeg") center/cover no-repeat;box-shadow:0 0 35px rgba(226,7,44,.42),inset 0 0 0 1px rgba(255,209,102,.45)}h1{font-size:clamp(42px,5.2vw,78px);line-height:1.05;margin:34px 0 18px;letter-spacing:-.04em}.gradient{background:linear-gradient(90deg,#fff 10%,#ffd166 50%,#ff8298);-webkit-background-clip:text;color:transparent}.lead{font-size:18px;line-height:1.8;color:rgba(244,247,250,.76);max-width:570px}.chips{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.chip{padding:10px 14px;border:1px solid rgba(255,209,102,.22);border-radius:999px;background:rgba(21,12,14,.64);font-size:12px;color:rgba(255,244,221,.9)}.card{position:relative;overflow:hidden;padding:34px;border:1px solid rgba(255,209,102,.24);border-radius:26px;background:linear-gradient(145deg,rgba(39,20,25,.92),rgba(20,13,16,.89));box-shadow:0 32px 90px rgba(0,0,0,.52),0 0 44px rgba(226,7,44,.12),inset 0 1px rgba(255,255,255,.09)}.status{display:flex;align-items:center;justify-content:space-between;gap:12px}.status-main{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(248,249,255,.8)}.dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}.dot.offline{background:var(--red-neon);box-shadow:0 0 14px var(--red-neon)}.device{font-size:12px;color:var(--gold)}h2{margin:31px 0 8px;font-size:28px}.hint{margin:0 0 24px;color:rgba(246,248,255,.68);font-size:14px;line-height:1.65}input{width:100%;height:58px;border-radius:15px;border:1px solid rgba(255,209,102,.22);background:rgba(8,7,8,.68);color:#fff;padding:0 18px;font-size:17px;outline:0}input:focus{border-color:rgba(255,23,77,.8);box-shadow:0 0 0 5px rgba(255,23,77,.12)}button{width:100%;height:58px;margin-top:15px;border:1px solid rgba(255,209,102,.45);border-radius:15px;background:linear-gradient(100deg,#a60924,#e2072c 55%,#ff174d);color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 15px 38px rgba(226,7,44,.34);transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.1)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}.secondary{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);box-shadow:none}.err{min-height:22px;margin-top:15px;color:#ff9bb5;font-size:13px;line-height:1.5}.meta{margin-top:20px;padding-top:17px;border-top:1px solid rgba(255,209,102,.14);font-size:11px;line-height:1.7;color:rgba(240,243,255,.57)}.hidden{display:none!important}.session-head{display:flex;align-items:center;gap:13px;margin:27px 0 18px}.avatar{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:rgba(226,7,44,.18);border:1px solid rgba(255,209,102,.32);font-weight:900;font-size:18px}.player-name{font-size:22px;font-weight:800}.sub{font-size:12px;color:var(--muted);margin-top:4px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.stat{border:1px solid rgba(255,209,102,.16);background:rgba(8,7,8,.43);padding:16px;border-radius:17px}.label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.value{font-size:26px;font-weight:800;margin-top:7px;color:#fff}.price{color:var(--gold)}.vip{margin:4px 0 12px;color:#ffd166;font-size:12px}.confirm{font-size:12px;color:#ffccd6;margin-top:13px;min-height:18px}@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:30px}.brand{display:none}.card{max-width:560px;margin:auto;width:100%}}.debt-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(8,4,6,.82)}.debt-card{width:min(520px,100%);padding:28px;border:1px solid rgba(255,209,102,.28);border-radius:22px;background:linear-gradient(160deg,rgba(42,16,22,.96),rgba(18,10,12,.96));box-shadow:0 24px 70px rgba(0,0,0,.5);text-align:right;direction:rtl}.debt-card h3{margin:0 0 10px;font-size:26px}.debt-card p{margin:0 0 12px;color:rgba(244,247,250,.82);line-height:1.75;font-size:16px}.debt-amounts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}.debt-amounts div{padding:12px;border-radius:14px;border:1px solid rgba(255,209,102,.16);background:rgba(8,7,8,.45);text-align:center}.debt-amounts .label{margin:0;font-size:12px;color:var(--muted)}.debt-amounts .value{margin:6px 0 0;font-size:20px;font-weight:800}.debt-wait{color:#ffd166;min-height:22px}
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><img id="bgImage" class="bg-img" src="./noxus-arena-emblem.jpeg" alt="" /></div>
+  <main class="wrap">
+    <section class="brand">
+      <div class="logo"><i></i> NOXUS ARENA</div>
+      <h1><span class="gradient" id="hero">Ready to play?</span><br/><span id="heroSub">Start your session now</span></h1>
+      <p class="lead" id="heroLead">Enter your registered Noxus username. The Kiosk unlocks while you play and locks again when the session ends.</p>
+      <div class="chips"><span class="chip">Secure device verification</span><span class="chip">Live session details</span><span class="chip">Timed auto-lock</span></div>
+    </section>
+    <section class="card">
+      <div class="status"><div class="status-main"><span class="dot" id="dot"></span><span id="status">Connecting...</span></div><span class="device" id="device">Kiosk</span></div>
+
+      <section id="loginPanel">
+        <h2>Player sign in</h2>
+        <p class="hint">Enter your registered username to start.</p>
+        <input id="u" type="password" autocomplete="off" spellcheck="false" placeholder="Username" autofocus />
+        <button id="start">Start session</button>
+      </section>
+
+      <section id="sessionPanel" class="hidden">
+        <div class="session-head"><div class="avatar" id="avatar">P</div><div><div class="player-name" id="player">Player</div><div class="sub" id="sessionDevice">Device</div></div></div>
+        <p class="hint">Your session is active. End it whenever you are finished.</p>
+        <div class="stats"><div class="stat"><div class="label">Elapsed time</div><div class="value" id="elapsed">00:00:00</div></div><div class="stat"><div class="label">Time left</div><div class="value" id="remaining">--</div></div><div class="stat" style="grid-column:1/-1"><div class="label">Current cost</div><div class="value price" id="cost">0.00 DA</div></div></div>
+        <div class="vip hidden" id="vip"></div>
+        <button id="end">End session</button>
+        <div class="confirm" id="confirm"></div>
+      </section>
+
+      <div class="err" id="error"></div>
+      <div class="meta" id="meta">Loading device information...</div>
+    </section>
+  </main>
+  <div id="debtModal" class="debt-overlay hidden">
+    <div class="debt-card">
+      <h3>لا يمكن بدء الجلسة</h3>
+      <p id="debtText">دينك أكبر من الحد المسموح. اطلب من الإدارة فتح الجهاز من الحاسوب الرئيسي.</p>
+      <div class="debt-amounts">
+        <div><p class="label">دينك الحالي</p><p class="value" id="debtNow">0.00 DA</p></div>
+        <div><p class="label">الحد المسموح</p><p class="value" id="debtLimit">0.00 DA</p></div>
+      </div>
+      <p class="debt-wait" id="debtWait"></p>
+      <button id="debtAsk">طلب الفتح من الإدارة</button>
+      <button id="debtClose" class="secondary">إغلاق</button>
+    </div>
+  </div>
+<script>
+const $=id=>document.getElementById(id);const u=$('u'),error=$('error'),start=$('start'),end=$('end'),dot=$('dot'),statusEl=$('status'),device=$('device'),meta=$('meta'),login=$('loginPanel'),sessionPanel=$('sessionPanel'),player=$('player'),sessionDevice=$('sessionDevice'),avatar=$('avatar'),elapsed=$('elapsed'),remainingEl=$('remaining'),cost=$('cost'),vip=$('vip'),confirmEl=$('confirm'),debtModal=$('debtModal'),debtText=$('debtText'),debtNow=$('debtNow'),debtLimit=$('debtLimit'),debtWait=$('debtWait'),debtAsk=$('debtAsk'),debtClose=$('debtClose');
+let latest=null,onlineOnce=false,remainingBase=null,remainingFetchedAt=0,pendingUser='';
+function money(v,c){return `${Number(v||0).toFixed(2)} ${c||'DA'}`}
+function parseDebt(value){const s=String(value&&value.message||value||'');const i=s.indexOf('DEBT_LIMIT_EXCEEDED:');if(i<0)return null;try{return JSON.parse(s.slice(i+'DEBT_LIMIT_EXCEEDED:'.length))}catch(e){return {debt:0,limit:0,name:'',currency:'DA'}}}
+function friendly(value){if(parseDebt(value))return '';const s=String(value&&value.message||value||'');if(s.includes('Player not found'))return 'Username not found.';if(s.includes('Device not found')||s.includes('registered'))return 'This device is not registered in Manager.';if(s.includes('already busy'))return 'This device already has an active session.';if(s.includes('SHIFT_REQUIRED'))return 'Manager must open a cash shift before ending this session.';if(s.includes('KIOSK_END_NOT_ALLOWED_FOR_ROUND'))return 'A round session must be ended by Manager.';if(s.includes('UNAUTHORIZED'))return 'The connection key is invalid.';if(s.includes('MAC_MISMATCH'))return 'This device MAC address does not match the configuration.';if(s.includes('fetch')||s.includes('abort')||s.includes('ECONN'))return 'Cannot connect to Manager.';return s.replace(/^Error invoking remote method '[^']+': Error:\s*/,'')||'Unable to complete this action.'}
+function fmtTime(iso){const seconds=Math.max(0,Math.floor((Date.now()-new Date(iso).getTime())/1000));const h=String(Math.floor(seconds/3600)).padStart(2,'0'),m=String(Math.floor(seconds%3600/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');return `${h}:${m}:${s}`}
+function fmtLeft(total){const seconds=Math.max(0,Math.floor(total));const m=String(Math.floor(seconds/60)).padStart(2,'0');const s=String(seconds%60).padStart(2,'0');return `${m}:${s}`}
+function currentRemaining(){if(remainingBase==null)return null;return Math.max(0,Math.ceil(remainingBase-((Date.now()-remainingFetchedAt)/1000)))}
+function showDebt(info,username){pendingUser=username||pendingUser;const cur=info.currency||'DA';debtNow.textContent=money(info.debt,cur);debtLimit.textContent=money(info.limit,cur);debtText.textContent=(info.name?info.name+'، ':'')+'دينك أكبر من الحد المسموح. اطلب من الإدارة فتح الجهاز من الحاسوب الرئيسي.';debtWait.textContent='';debtAsk.disabled=false;debtAsk.textContent='طلب الفتح من الإدارة';debtModal.classList.remove('hidden')}
+function hideDebt(){debtModal.classList.add('hidden');debtWait.textContent='';pendingUser=''}
+
+let displayedKioskAppearance;
+let fetchingKioskAppearance = false;
+function applyKioskAppearance(value) {
+  const logo = document.querySelector(".logo i");
+  const bg = document.querySelector("#bgImage");
+  const valid = (s) => typeof s === "string" && /^data:image\/(?:png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(s);
+  if (logo) logo.style.backgroundImage = valid(value?.logo) ? 'url("' + value.logo + '")' : "";
+  if (bg) {
+    bg.src = valid(value?.background) ? value.background : "./noxus-arena-emblem.jpeg";
+    bg.style.filter = valid(value?.background) ? "brightness(" + (100-(value.dim??55)) + "%)" : "";
+  }
+}
+function refreshKioskAppearance(version) {
+  if (version === displayedKioskAppearance || fetchingKioskAppearance) return;
+  fetchingKioskAppearance = true;
+  if (typeof window.kioskApi.getAppearance !== "function") return;
+  window.kioskApi.getAppearance().then((value) => {
+    applyKioskAppearance(value);
+    displayedKioskAppearance = value?.version ?? null;
+  }).catch(()=>{}).finally(()=>{fetchingKioskAppearance=false;});
+}
+
+function render(x){refreshKioskAppearance(x.appearanceRevision);device.textContent=x.deviceName||'Kiosk';dot.classList.toggle('offline',!x.online);statusEl.textContent=x.online?(x.registered?'Connected':'Connected — device not registered'):'Manager offline';meta.textContent=`MAC: ${x.expectedMac||x.mac||'?'} · Manager: ${x.managerUrl||'?'}`;if(!x.online)return;if(x.active&&x.session){latest=x.session;remainingBase=typeof x.session.remainingSeconds==='number'?x.session.remainingSeconds:null;remainingFetchedAt=Date.now();login.classList.add('hidden');sessionPanel.classList.remove('hidden');player.textContent=x.session.playerName||'Player';sessionDevice.textContent=x.session.deviceName||x.deviceName||'Device';avatar.textContent=(x.session.playerName||'P').trim().slice(0,1).toUpperCase();cost.textContent=`${Number(x.session.currentTotal||0).toFixed(2)} ${x.session.currency||'DA'}`;vip.classList.toggle('hidden',!x.session.isVip);vip.textContent=x.session.isVip?`VIP discount: ${x.session.discountPercent||0}%`:'';error.textContent='';hideDebt();updateCountdown()}else{latest=null;remainingBase=null;sessionPanel.classList.add('hidden');login.classList.remove('hidden');confirmEl.textContent='';end.disabled=false;if(x.unlockRequest){showDebt({debt:x.unlockRequest.debt,limit:x.unlockRequest.limit,name:x.unlockRequest.playerName,currency:x.unlockRequest.currency},pendingUser);debtWait.textContent='تم إرسال الطلب. انتظر حتى يفتح لك الموظف من الحاسوب الرئيسي.';debtAsk.disabled=true;debtAsk.textContent='بانتظار الإدارة'}else if(!debtModal.classList.contains('hidden')&&!pendingUser){hideDebt()}setTimeout(()=>u.focus(),60)}}
+function updateCountdown(){const left=currentRemaining();remainingEl.textContent=left==null?'--':fmtLeft(left)}
+async function info(){try{const x=await window.kioskApi.getInfo();onlineOnce=onlineOnce||Boolean(x.online);render(x);if(x.error&&x.online&&!parseDebt(x.error))error.textContent=friendly(x.error)}catch(err){dot.classList.add('offline');statusEl.textContent='Manager offline';if(!onlineOnce)error.textContent=friendly(err)}}
+async function submit(){error.textContent='';const username=(u.value||'').trim().replace(/^@/,'');if(!username){error.textContent='Enter a username.';return}start.disabled=true;start.textContent='Verifying...';try{await window.kioskApi.start(username);u.value='';await info()}catch(err){const debt=parseDebt(err);if(debt)showDebt(debt,username);else error.textContent=friendly(err)}finally{start.disabled=false;start.textContent='Start session'}}
+async function askUnlock(){if(!pendingUser)return;debtAsk.disabled=true;debtAsk.textContent='جاري الإرسال...';debtWait.textContent='';try{const result=await window.kioskApi.requestUnlock(pendingUser);if(result&&result.started){hideDebt();u.value='';await info();return}debtWait.textContent='تم إرسال الطلب. انتظر حتى يفتح لك الموظف من الحاسوب الرئيسي.';debtAsk.textContent='بانتظار الإدارة'}catch(err){debtWait.textContent=friendly(err)||'تعذر إرسال الطلب.';debtAsk.disabled=false;debtAsk.textContent='طلب الفتح من الإدارة'}}
+async function finish(){if(!latest)return;if(!confirm('End this session now? The current amount will be charged to your wallet, then debt if needed.'))return;error.textContent='';confirmEl.textContent='Ending session...';end.disabled=true;try{const result=await window.kioskApi.end();confirmEl.textContent=`Session ended — ${result.total} ${result.currency}`;await info()}catch(err){error.textContent=friendly(err);confirmEl.textContent='';end.disabled=false}}
+start.addEventListener('click',submit);u.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});end.addEventListener('click',finish);debtAsk.addEventListener('click',askUnlock);debtClose.addEventListener('click',hideDebt);window.addEventListener('focus',info);setInterval(info,1000);setInterval(()=>{if(latest){elapsed.textContent=fmtTime(latest.startTime);updateCountdown()}},250);info();
+</script>
+</body>
+</html>

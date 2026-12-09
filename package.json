@@ -1,0 +1,87 @@
+{
+  "name": "noxus-arena",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "out/main/index.js",
+  "description": "Noxus Arena manager desktop application",
+  "author": "Noxus Arena",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "dist": "pnpm run build && electron-builder --win",
+    "dist:kiosk": "pnpm --filter noxus-kiosk run dist",
+    "scan": "powershell -NoProfile -ExecutionPolicy Bypass -File ./tools/code-scan.ps1",
+    "check": "pnpm run build && pnpm run scan",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "build": {
+    "appId": "com.noxus.arena",
+    "productName": "Noxus Arena",
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+    "icon": "resources/icon.ico",
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "extraResources": [
+      {
+        "from": "resources/nyrium-server",
+        "to": "nyrium-server"
+      },
+      {
+        "from": "resources/icon.ico",
+        "to": "icon.ico"
+      },
+      {
+        "from": "build/noxus-ps5/bin/Release",
+        "to": "ps5-native"
+      }
+    ],
+    "win": {
+      "icon": "resources/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Noxus Arena",
+      "installerIcon": "resources/icon.ico",
+      "uninstallerIcon": "resources/icon.ico",
+      "installerHeaderIcon": "resources/icon.ico"
+    }
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.0",
+    "@vitejs/plugin-react": "6.0.3",
+    "electron": "43.1.0",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "5.0.0",
+    "typescript": "^7.0.2",
+    "vite": "8.1.4"
+  },
+  "dependencies": {
+    "better-sqlite3": "12.11.1",
+    "koffi": "^3.3.7"
+  }
+}

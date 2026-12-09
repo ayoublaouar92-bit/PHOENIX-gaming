@@ -1,0 +1,17 @@
+appId: com.noxus.arena.kiosk
+productName: Noxus Kiosk
+directories:
+  output: ../../release-kiosk
+files:
+  - dist/**/*
+  - "!dist/config.json"
+  - package.json
+win:
+  target: nsis
+  icon: ../../resources/icon.ico
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  include: build/installer.nsh

@@ -1,0 +1,13 @@
+packages:
+  - apps/*
+  - packages/*
+  - domains/*
+allowBuilds:
+  '@prisma/engines': true
+  better-sqlite3: true
+  electron: true
+  electron-winstaller: true
+  esbuild: true
+  koffi: true
+  lzma-native: true
+  prisma: true

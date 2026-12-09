@@ -1,0 +1,8 @@
+{
+  "managerUrl": "",
+  "kioskKey": "",
+  "expectedMac": "",
+  "deviceName": "",
+  "fullscreen": true,
+  "pollIntervalMs": 3000
+}

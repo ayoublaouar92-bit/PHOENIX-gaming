@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Noxus Kiosk Audio</title>
+</head>
+<body>
+  <audio id="player" preload="auto"></audio>
+  <script>
+    const player = document.getElementById("player");
+    let voiceSocket = null;
+    let voiceUrl = "";
+    let reconnectTimer = null;
+    let audioCtx = null;
+    let playQueue = [];
+    let playing = false;
+
+    function decodePcm(b64) {
+      const binary = atob(String(b64 || ""));
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+      const samples = new Int16Array(bytes.buffer);
+      const out = new Float32Array(samples.length);
+      for (let i = 0; i < samples.length; i += 1) out[i] = samples[i] / 32768;
+      return out;
+    }
+
+    function ensureAudio(rate) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
+      return audioCtx;
+    }
+
+    function playNext() {
+      if (playing || !playQueue.length) return;
+      const ctx = ensureAudio(16000);
+      if (!ctx) return;
+      playing = true;
+      const item = playQueue.shift();
+      const buffer = ctx.createBuffer(1, item.data.length, item.rate || 16000);
+      buffer.getChannelData(0).set(item.data);
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(ctx.destination);
+      source.onended = function () {
+        playing = false;
+        playNext();
+      };
+      source.start();
+    }
+
+    window.playPcm = function (b64, rate) {
+      const data = decodePcm(b64);
+      if (!data.length) return;
+      if (playQueue.length > 12) playQueue.shift();
+      playQueue.push({ data: data, rate: Number(rate || 16000) });
+      playNext();
+    };
+
+    window.playSound = function (url) {
+      try {
+        player.pause();
+        player.currentTime = 0;
+        player.src = String(url || "");
+        player.volume = 1;
+        const result = player.play();
+        if (result && typeof result.catch === "function") {
+          return result.then(function () { return true; }).catch(function () { return false; });
+        }
+        return Promise.resolve(true);
+      } catch (_err) {
+        return Promise.resolve(false);
+      }
+    };
+
+    function scheduleReconnect() {
+      if (reconnectTimer) return;
+      reconnectTimer = setTimeout(function () {
+        reconnectTimer = null;
+        if (voiceUrl) window.kioskApi.voiceUrl().then(window.connectKioskVoice).catch(scheduleReconnect);
+      }, 2500);
+    }
+
+    window.connectKioskVoice = function (url) {
+      voiceUrl = String(url || "");
+      if (!voiceUrl) return;
+      try {
+        if (voiceSocket && (voiceSocket.readyState === 0 || voiceSocket.readyState === 1)) return;
+        if (voiceSocket) {
+          try { voiceSocket.close(); } catch (_err) {}
+        }
+        voiceSocket = new WebSocket(voiceUrl);
+        voiceSocket.onmessage = function (event) {
+          try {
+            const msg = JSON.parse(event.data || "{}");
+            if (msg.t === "s") {
+              ensureAudio(16000);
+              playQueue = [];
+              playing = false;
+              return;
+            }
+            if (msg.t === "v" && msg.d) {
+              window.playPcm(msg.d, msg.r);
+            }
+          } catch (_err) {}
+        };
+        voiceSocket.onclose = scheduleReconnect;
+        voiceSocket.onerror = function () {
+          try { voiceSocket.close(); } catch (_err) {}
+        };
+      } catch (_err) {
+        scheduleReconnect();
+      }
+    };
+  </script>
+</body>
+</html>

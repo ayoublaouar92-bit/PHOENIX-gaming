@@ -1,0 +1,196 @@
+/* Dialogs are portaled to body, outside the page's styles and scroll area. */
+[data-noxus-modal-layer] {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: #000000c2;
+}
+
+[data-noxus-modal-layer] > * {
+  width: 100%;
+  max-width: min(960px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  margin-inline: auto;
+  overflow: auto;
+}
+
+/* Let dialogs with an explicit width use the theme's width utility. */
+.noxus-modal-backdrop > [class*="max-w-"] {
+  max-width: revert-layer;
+}
+
+[data-noxus-confirm-layer] {
+  z-index: 2147483647;
+}
+
+[data-noxus-confirm-layer] > * {
+  margin-block: auto;
+  max-width: 28rem;
+  overflow-wrap: anywhere;
+}
+
+.noxus-modal-backdrop > .panel {
+  border: 1px solid var(--noxus-line-strong, #3a363c);
+  border-radius: 0.75rem;
+  background: #17171b;
+  box-shadow: 0 24px 64px #0008;
+}
+
+.session-modal-backdrop > .session-start-modal {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 34rem);
+  margin-block: auto;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid var(--noxus-line-strong, #3a363c);
+  border-radius: 0.875rem;
+  background: #17171b;
+  color: #fafafa;
+  box-shadow: 0 24px 64px #0008;
+  overscroll-behavior: contain;
+}
+
+.session-modal-backdrop > .session-swap-modal {
+  width: min(100%, 44rem);
+}
+
+.session-modal-head,
+.session-receipt-rows > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.session-modal-head h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.session-modal-head p,
+.session-modal-head span,
+.session-duration-hint {
+  color: #b8b3bd;
+  font-size: 0.875rem;
+}
+
+.session-type-toggle,
+.session-duration-presets,
+.session-swap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
+  gap: 0.5rem;
+}
+
+.session-type-toggle {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.session-start-modal button {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #3a363c;
+  border-radius: 0.5rem;
+  background: #202025;
+  cursor: pointer;
+}
+
+.session-start-modal button:not(:disabled):hover {
+  border-color: #f6a545;
+}
+
+.session-start-modal button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.session-start-modal button.selected,
+.session-start-modal .session-swap-target.occupied {
+  border-color: #f6a545;
+  background: #372719;
+  color: #ffd7a1;
+}
+
+.session-start-modal .session-start-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  background: #f6a545;
+  color: #18120d;
+  font-weight: 700;
+}
+
+.session-swap-target small { display: block; }
+
+.session-duration-block,
+.session-guest-fields,
+.session-receipt-rows {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.session-duration-label,
+.session-receipt-total { font-weight: 650; }
+
+.session-receipt-total {
+  border-top: 1px solid #3a363c;
+  padding-top: 0.625rem;
+}
+
+html:has([data-noxus-modal-layer]),
+body:has([data-noxus-modal-layer]) {
+  overflow: hidden;
+}
+
+/* Keep the local account and notification menus above the page content. */
+.noxus-topbar {
+  z-index: 80;
+}
+
+.noxus-topbar-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 999;
+  margin-top: 0.5rem;
+  width: 14rem;
+}
+
+.noxus-topbar-notifications {
+  z-index: 120;
+  width: min(360px, calc(100vw - 24px));
+}
+
+.noxus-topbar-notification-list {
+  max-height: min(65vh, 420px);
+  overflow-y: auto;
+}
+
+.noxus-devices-page .device-card > .device-status-dot {
+  position: absolute;
+}
+
+.noxus-devices-page .device-scroll {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8rem, calc((100% - 3rem) / 5))), 1fr));
+}
+
+.noxus-devices-page .device-card[aria-pressed="true"] {
+  outline: 1px solid #34d399;
+  outline-offset: -2px;
+}
+
+.device-form-backdrop[data-noxus-modal-layer] {
+  align-items: center;
+}
+
+.device-form-backdrop[data-noxus-modal-layer] > form {
+  max-width: 28rem;
+}

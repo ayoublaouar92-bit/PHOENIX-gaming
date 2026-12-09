@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Session warning</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: Segoe UI, Arial, sans-serif;
+    }
+    .toast {
+      height: 100%;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 209, 102, 0.28);
+      background: rgba(16, 9, 11, 0.82);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      color: #f7f7fb;
+      backdrop-filter: blur(8px);
+    }
+    .toast b {
+      color: #ffd166;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .toast span {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="toast">
+    <b id="time">05:00</b>
+    <span>Session ending soon</span>
+  </div>
+  <script>
+    window.setRemaining = function (seconds) {
+      const value = Math.max(0, Math.floor(Number(seconds) || 0));
+      const m = String(Math.floor(value / 60)).padStart(2, "0");
+      const s = String(value % 60).padStart(2, "0");
+      document.getElementById("time").textContent = m + ":" + s;
+    };
+  </script>
+</body>
+</html>
